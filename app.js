@@ -123,9 +123,8 @@
     t.onclick = function () { mostrarRender(r.id); }; $('#tiras').appendChild(t);
   });
   $('#btnTour').onclick = function () { if (enTour) detenerTour(); else iniciarTour(D.renders.indexOf(rActual)); };
-  if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting && !tourVisto) { tourVisto = true; iniciarTour(0); o.disconnect(); } }); }, { threshold: .55 }).observe(marco);
-  }
+  // el recorrido arranca solo al cargar la página
+  setTimeout(function () { if (!tourVisto && !enTour) { tourVisto = true; iniciarTour(0); } }, 2200);
   $('#btnPuntos').onclick =function () { puntosOn = !puntosOn; puntosBox.style.display = puntosOn ? '' : 'none'; this.textContent = 'Puntos: ' + (puntosOn ? 'sí' : 'no'); this.classList.toggle('on', puntosOn); };
   $('#btnPantalla').onclick = function () { abrirModal('<div class="zoombox" style="background:#000;display:flex;align-items:center;justify-content:center"><img src="' + rActual.archivo + '" style="max-width:100%;max-height:100%"></div>', true); };
 
