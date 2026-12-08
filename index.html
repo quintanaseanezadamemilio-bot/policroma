@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polícroma · Hostel inspirado en Paquimé</title>
+<meta name="claude:search" content="Sitio interactivo de un proyecto de hostel inspirado en la cerámica de Paquimé. Se recorren renders con puntos de acabados, plantas con aforo por local, catálogo de materiales, cortes y datos del predio. Estilo editorial en pergamino y rojo oscuro con grecas.">
+<meta name="description"content="Hostel Polícroma, Hidalgo del Parral: recorre los renders, las plantas, los acabados y las especificaciones.">
+<meta property="og:title" content="Polícroma · Hostel inspirado en Paquimé">
+<meta property="og:description" content="Recorre los renders, las plantas con aforo y los acabados del hostel.">
+<meta property="og:image" content="img/fachada.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="marca">Polícroma</div>
+  <nav><ul>
+    <li><a href="#proyecto">Proyecto</a></li>
+    <li><a href="#recorrido">Recorrido</a></li>
+    <li><a href="#plantas">Plantas</a></li>
+    <li><a href="#materiales">Materiales</a></li>
+    <li><a href="#cortes">Cortes</a></li>
+    <li><a href="#datos">Datos</a></li>
+  </ul></nav>
+  <div class="der"><button class="compartir" id="btnCompartir">Compartir</button></div>
+</header>
+
+<div class="hero" id="inicio">
+  <div class="hbg" id="hbg"></div>
+  <div class="tit"><b>hostel</b><i>polícroma</i><span>Inspirado en Paquimé · Hidalgo del Parral</span></div>
+  <div class="abajo"><a class="btn" href="#recorrido">Recorre el hostal</a><a class="btn sec" href="#plantas">Ver plantas</a></div>
+  <div class="greca greca-h rojo"></div>
+</div>
+
+<section id="proyecto">
+  <span class="num">01</span>
+  <div class="kicker rev">El proyecto</div>
+  <h2 class="rev">La cerámica de Paquimé, hecha arquitectura</h2>
+  <p class="lead rev">Polícroma traduce la cerámica polícroma de Paquimé —tierra, ocre y turquesa, contraste de color y motivos geométricos— en estucos arena, barro cocido, nogal y acero negro. No es una paleta decorativa: es la manera en que el edificio ordena sus espacios y marca los recorridos, alrededor de un patio abierto al cielo.</p>
+  <div class="cifras rev" id="cifras"></div>
+  <div class="paleta rev" id="paleta"></div>
+</section>
+
+<section id="recorrido" class="alt">
+  <span class="num">02</span>
+  <div class="kicker rev">Recorrido</div>
+  <h2 class="rev">Elige un espacio y toca los puntos</h2>
+  <p class="lead rev">Cada punto muestra el material, el acabado y las especificaciones de ese elemento. Usa las flechas del teclado para cambiar de espacio.</p>
+  <div class="visor rev">
+    <div>
+      <div class="marco" id="marco"><img id="imgRender" alt=""><div id="puntos"></div>
+        <div class="barra"><span id="tituloRender" style="font-weight:700"></span><span><button class="chip on" id="btnPuntos">Puntos: sí</button> <button class="chip" id="btnPantalla">Ampliar</button></span></div>
+      </div>
+      <div class="tiras" id="tiras"></div>
+    </div>
+    <aside class="panel" id="panelRender"></aside>
+  </div>
+</section>
+
+<section id="plantas">
+  <span class="num">03</span>
+  <div class="kicker rev">Plantas</div>
+  <h2 class="rev">Cada local, con su aforo y sus acabados</h2>
+  <p class="lead rev">Cambia la vista y toca un local para ver su área, su aforo y el piso, el muro y el plafón.</p>
+  <div class="plantas rev">
+    <div>
+      <div class="modos" id="nivelBtns"></div>
+      <div class="lienzo"><div class="base" id="baseP"></div></div>
+    </div>
+    <aside class="panel" id="panelPlanta"></aside>
+  </div>
+</section>
+
+<section id="materiales" class="alt">
+  <span class="num">04</span>
+  <div class="kicker rev">Materiales y acabados</div>
+  <h2 class="rev">Lo que se toca y cómo se construye</h2>
+  <p class="lead rev">Las especificaciones usan los códigos del plano de acabados (inicial, intermedio y final).</p>
+  <div class="filtros rev" id="filtrosMat"></div>
+  <div class="mats rev" id="mats"></div>
+</section>
+
+<section id="cortes">
+  <span class="num">05</span>
+  <div class="kicker rev">Cortes y fachada</div>
+  <h2 class="rev">El edificio por dentro</h2>
+  <p class="lead rev">Toca un dibujo para verlo grande y acercarte.</p>
+  <div class="cortes rev" id="cortesBox"></div>
+</section>
+
+<section id="datos" class="alt">
+  <span class="num">06</span>
+  <div class="kicker rev">Datos</div>
+  <h2 class="rev">El predio y el programa</h2>
+  <div class="cols2 rev">
+    <div><table class="dato" id="tablaDatos"></table></div>
+    <div id="predioBox"></div>
+  </div>
+  <h3 class="kicker rev" style="margin-top:44px">Estrategias de diseño</h3>
+  <div class="cols2 rev" id="estrategias"></div>
+</section>
+
+<footer>
+  <div class="greca crema"></div>
+  <b>Polícroma · Hostel</b><br>
+  <span id="pieDir"></span><br>
+  Taller de Diseño III · Arq. Zaira Machuca<br>
+  Adam Emilio Quintana Seañez · Diego Salinas Morales
+</footer>
+
+<div class="modal" id="modal"><div class="caja" id="cajaModal"><button class="cerrar" id="cerrarModal" aria-label="Cerrar">×</button><div id="contModal"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
