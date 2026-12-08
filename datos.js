@@ -53,18 +53,6 @@ window.DATOS = {
     "Pintura vinílica Comex Promil Mate (o equivalente), color arena, a dos manos con rodillo."
    ]
   },
-  "muro-nichos": {
-   "id": "muro-nichos",
-   "nombre": "Muro con nichos",
-   "tipo": "Muros",
-   "codigo": "B e 7",
-   "textura": "img/tex/estuco_arena_color.jpg",
-   "color": "#C9AD86",
-   "especificaciones": [
-    "Muro con plafón de tablaroca sobre estructura metálica, con nichos, juntas tratadas y listo para pintura.",
-    "Acabado final en pintura vinílica Comex Promil Mate, color arena, a dos manos."
-   ]
-  },
   "nichos-terracota": {
    "id": "nichos-terracota",
    "nombre": "Nichos escalonados en terracota",
@@ -260,8 +248,8 @@ window.DATOS = {
    "textura": "img/tex/teja_arabe_color.jpg",
    "color": "#A04A32",
    "especificaciones": [
-    "Teja de barro recocido pegada con mortero cemento-arena 1:4, una sola caída hacia el patio.",
-    "Canal de unión en el encuentro de las dos caídas; pretiles de concreto.",
+    "Teja de barro recocido pegada con mortero cemento-arena 1:4.",
+    "Canal de unión en el encuentro de las aguas; pretiles de concreto.",
     "Impermeabilizante acrílico Comex en dos capas cruzadas con malla de refuerzo."
    ]
   },
@@ -274,19 +262,8 @@ window.DATOS = {
    "color": "#33241E",
    "especificaciones": [
     "Columnas y vigas de acero negro con faldón escalonado; vigas secundarias de nogal cada 60 cm.",
-    "Lámina ondulada de policarbonato transparente encima, con caída hacia el patio.",
+    "Lámina ondulada de policarbonato transparente encima.",
     "Cubre los pasillos alrededor del patio para recorrer el hostal sin mojarse."
-   ]
-  },
-  "barro-lampara": {
-   "id": "barro-lampara",
-   "nombre": "Lámparas de barro",
-   "tipo": "Iluminación",
-   "codigo": "—",
-   "textura": "img/tex/arcilla_barro_color.jpg",
-   "color": "#A25533",
-   "especificaciones": [
-    "Lámparas colgantes de barro cocido, tipo cúpula, con luz cálida."
    ]
   }
  },
@@ -359,13 +336,6 @@ window.DATOS = {
      "texto": "Plafón de latillas sobre vigas de nogal, que baja la escala del espacio."
     },
     {
-     "x": 20,
-     "y": 17,
-     "titulo": "Lámpara de barro",
-     "material": "barro-lampara",
-     "texto": "Cúpulas de barro cocido que dan luz cálida sobre las mesas."
-    },
-    {
      "x": 84,
      "y": 36,
      "titulo": "Azulejo en rombos",
@@ -390,7 +360,7 @@ window.DATOS = {
      "x": 95,
      "y": 38,
      "titulo": "Nichos",
-     "material": "muro-nichos",
+     "material": "estuco-arena",
      "texto": "Nichos en el muro de la cocina para cerámica y objetos locales."
     }
    ]
@@ -409,13 +379,6 @@ window.DATOS = {
      "titulo": "Vigas de nogal y latillas",
      "material": "plafon-latillas",
      "texto": "Vigas de nogal con latillas, a la vista."
-    },
-    {
-     "x": 39,
-     "y": 22,
-     "titulo": "Lámpara de barro",
-     "material": "barro-lampara",
-     "texto": "Cúpula de barro cocido de gran tamaño sobre la mesa larga."
     },
     {
      "x": 65,
@@ -442,7 +405,7 @@ window.DATOS = {
      "x": 80,
      "y": 40,
      "titulo": "Muro con nichos",
-     "material": "muro-nichos",
+     "material": "estuco-arena",
      "texto": "Nichos con jarrones de barro, sobre muro de estuco arena."
     }
    ]
@@ -678,13 +641,6 @@ window.DATOS = {
      "texto": "Puerta de madera hacia el baño propio."
     },
     {
-     "x": 51,
-     "y": 32,
-     "titulo": "Lámpara de barro",
-     "material": "barro-lampara",
-     "texto": "Lámpara colgante sobre la mesa de desayuno."
-    },
-    {
      "x": 45,
      "y": 12,
      "titulo": "Plafón blanco",
@@ -780,7 +736,7 @@ window.DATOS = {
    "area": null,
    "aforo": 6,
    "piso": "piso-modular",
-   "muro": "muro-nichos",
+   "muro": "estuco-arena",
    "plafon": "plafon-latillas",
    "texto": "Cuatro puestos de trabajo y sala de lectura; forma un solo espacio de unos 61 m² con comedor y cocina.",
    "renders": [
@@ -802,7 +758,7 @@ window.DATOS = {
    "area": null,
    "aforo": 12,
    "piso": "piso-modular",
-   "muro": "muro-nichos",
+   "muro": "estuco-arena",
    "plafon": "plafon-latillas",
    "texto": "Mesas compartidas para 12 personas bajo vigas de nogal.",
    "renders": [
@@ -1149,29 +1105,29 @@ window.DATOS = {
   ],
   [
    "Teja de barro",
-   "Cubierta con caída hacia el patio y canal en el encuentro de las aguas."
+   "Cubierta de barro recocido, impermeabilizada, con canal en el encuentro de las aguas."
   ]
  ],
  "cortes": [
   {
    "id": "aa",
    "titulo": "Corte longitudinal A-A'",
-   "imagen": "img/corte-aa.png"
+   "imagen": "img/corte-aa.jpg"
   },
   {
    "id": "bb",
    "titulo": "Corte longitudinal B-B'",
-   "imagen": "img/corte-bb.png"
+   "imagen": "img/corte-bb.jpg"
   },
   {
    "id": "cc",
    "titulo": "Corte transversal C-C'",
-   "imagen": "img/corte-cc.png"
+   "imagen": "img/corte-cc.jpg"
   },
   {
    "id": "alzado",
    "titulo": "Alzado de fachada",
-   "imagen": "img/alzado.png"
+   "imagen": "img/alzado.jpg"
   }
  ]
 };

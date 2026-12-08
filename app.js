@@ -74,7 +74,7 @@
   function pasoTour(i) {
     tourI = i; var r = D.renders[i]; auto = true; mostrarRender(r.id); auto = false;
     var d = DIR[i % DIR.length]; img.style.setProperty('--tx', d[0] + '%'); img.style.setProperty('--ty', d[1] + '%');
-    img.classList.remove('kbz'); void img.offsetWidth; img.classList.add('kbz');
+    if (img.getAttribute('src') === r.archivo) { img.classList.remove('kbz'); void img.offsetWidth; img.classList.add('kbz'); }
     prog.classList.remove('run'); void prog.offsetWidth; prog.classList.add('run');
     cap.classList.remove('on'); cap.innerHTML = '<b>' + esc(r.titulo) + '</b><span>' + esc(r.descripcion) + '</span>';
     setTimeout(function () { cap.classList.add('on'); }, 500);
@@ -85,10 +85,31 @@
     clearTimeout(tourT); enTour = false; marco.classList.remove('enTour'); img.classList.remove('kbz'); prog.classList.remove('run'); cap.classList.remove('on');
     var b = $('#btnTour'); if (b) b.textContent = '▶ Recorrido animado';
   }
+  // transiciones entre renders: fundido, zoom, cortina, circulo y deslizamiento (rotan)
+  var TRANS = ['fundido', 'zoom', 'cortina', 'circulo', 'deslizar'], trI = 0, trTok = 0;
+  function cambiarImagen(src, alt) {
+    var tok = ++trTok, pre = new Image();
+    pre.onload = function () {
+      if (tok !== trTok) return;
+      limpiarTransiciones();
+      var w = h('div', { class: 'capa tr-' + TRANS[trI++ % TRANS.length] }, ''), n = document.createElement('img');
+      n.src = src; n.alt = alt || ''; n.id = 'imgRender'; n.style.cssText = img.style.cssText;
+      if (enTour) n.classList.add('kbz');
+      w.appendChild(n); rel.insertBefore(w, puntosBox);
+      img.id = ''; var viejo = img; img = n;
+      setTimeout(function () { if (tok !== trTok) return; var pv = viejo.parentNode; if (pv) { if (pv !== rel && pv.classList && pv.classList.contains('capa')) pv.parentNode.removeChild(pv); else pv.removeChild(viejo); } w.className = 'capa fija'; }, 1250);
+    };
+    pre.src = src;
+  }
+  function limpiarTransiciones() {   // si se cambia rapido: deja solo la imagen mas nueva
+    var capas = rel.querySelectorAll('.capa'), imgs = rel.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++) if (imgs[i] !== img && imgs[i].parentNode) { var p = imgs[i].parentNode; if (p === rel) rel.removeChild(imgs[i]); else if (p.classList.contains('capa')) p.parentNode.removeChild(p); }
+    var c = img.parentNode; if (c && c.classList && c.classList.contains('capa')) c.className = 'capa fija';
+  }
   function mostrarRender(id, punto) {
     if (enTour && !auto) detenerTour();
     rActual = renderPorId(id); pActual = (punto === undefined) ? -1 : punto;
-    if (img.getAttribute('src') !== rActual.archivo) { img.classList.add('fade'); var nuevo = new Image(); nuevo.onload = function () { img.src = rActual.archivo; img.classList.remove('fade'); }; nuevo.src = rActual.archivo; }
+    if (img.getAttribute('src') !== rActual.archivo) cambiarImagen(rActual.archivo, rActual.titulo);
     img.alt = rActual.titulo; $('#tituloRender').textContent = rActual.titulo;
     puntosBox.innerHTML = '';
     rActual.puntos.forEach(function (p, i) {
@@ -209,7 +230,7 @@
   // ---------------------------------------------------------------- cortes
   var cb = $('#cortesBox');
   D.cortes.forEach(function (c) {
-    var d = h('div', { class: 'corte' }, '<h4>' + esc(c.titulo) + '</h4><img src="' + c.imagen + '" alt="' + esc(c.titulo) + '" loading="lazy">');
+    var d = h('div', { class: 'corte' }, '<h4>' + esc(c.titulo) + '</h4><div class="corte-fig"><img src="' + c.imagen + '" alt="' + esc(c.titulo) + '" loading="lazy" style="display:block"><div class="sol"></div></div>');
     d.onclick = function () {
       abrirModal('<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 10px 10px"><b>' + esc(c.titulo) + '</b><label style="font-size:13px">Zoom <input type="range" id="zm" min="40" max="260" value="100"></label></div><div class="zoombox" id="zb"><img id="zi" src="' + c.imagen + '" style="width:100%;background:#FBF7EF"></div>', true);
       var zm = $('#zm'), zi = $('#zi'); zm.oninput = function () { zi.style.width = zm.value + '%'; };
