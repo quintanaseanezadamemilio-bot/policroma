@@ -21,7 +21,15 @@
   function irA(id) { var s = document.getElementById(id); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
   // ---------------------------------------------------------------- portada y cifras
-  $('#hbg').style.backgroundImage = 'url(img/fachada.jpg)';
+  // portada en movimiento: fundido entre vistas con zoom lento
+  var reel = ['fachada', 'patio', 'comedor-a', 'estudio-a', 'dormitorio', 'habitacion'], reelEls = [], reelI = 0;
+  reel.forEach(function (id, i) {
+    var s = document.createElement('div'); s.className = 'hs' + (i === 0 ? ' on' : ''); s.style.backgroundImage = 'url(img/' + id + '.jpg)';
+    s.style.setProperty('--dx', (i % 2 ? -1.6 : 1.6) + '%'); $('#hbg').appendChild(s); reelEls.push(s);
+  });
+  if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(function () { if (document.hidden) return; reelEls[reelI].classList.remove('on'); reelI = (reelI + 1) % reelEls.length; var n = reelEls[reelI]; n.style.animation = 'none'; void n.offsetWidth; n.style.animation = ''; n.classList.add('on'); }, 6500);
+  }
   var P = D.proyecto;
   var cifras = [[P.huespedes, 'huéspedes'], [14, 'camas compartidas'], [3, 'habitaciones privadas'], [P.predio.superficie + ' m²', 'de predio (aprox.)'], [2, 'niveles y azotea'], [1, 'patio central']];
   $('#cifras').innerHTML = cifras.map(function (c) { return '<div class="cifra"><b>' + c[0] + '</b><span>' + c[1] + '</span></div>'; }).join('');
@@ -59,7 +67,26 @@
   puntosBox.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0';
   var rActual = null, pActual = -1, puntosOn = true;
   function renderPorId(id) { for (var i = 0; i < D.renders.length; i++) if (D.renders[i].id === id) return D.renders[i]; return D.renders[0]; }
+  // recorrido animado: pasa solo de vista en vista con zoom lento y descripción
+  var cap = h('div', { class: 'cap' }, ''), prog = h('div', { class: 'prog' }, ''), tourT = null, enTour = false, auto = false, tourI = 0, tourVisto = false;
+  rel.appendChild(cap); marco.appendChild(prog);
+  var DIR = [[-2, -1], [2, -1], [-2, 1], [2, 1], [0, -2], [-1.5, 0]];
+  function pasoTour(i) {
+    tourI = i; var r = D.renders[i]; auto = true; mostrarRender(r.id); auto = false;
+    var d = DIR[i % DIR.length]; img.style.setProperty('--tx', d[0] + '%'); img.style.setProperty('--ty', d[1] + '%');
+    img.classList.remove('kbz'); void img.offsetWidth; img.classList.add('kbz');
+    prog.classList.remove('run'); void prog.offsetWidth; prog.classList.add('run');
+    cap.classList.remove('on'); cap.innerHTML = '<b>' + esc(r.titulo) + '</b><span>' + esc(r.descripcion) + '</span>';
+    setTimeout(function () { cap.classList.add('on'); }, 500);
+    tourT = setTimeout(function () { pasoTour((i + 1) % D.renders.length); }, 8000);
+  }
+  function iniciarTour(desde) { detenerTour(true); enTour = true; marco.classList.add('enTour'); $('#btnTour').textContent = '❚❚ Pausar recorrido'; pasoTour(desde || 0); }
+  function detenerTour(silencio) {
+    clearTimeout(tourT); enTour = false; marco.classList.remove('enTour'); img.classList.remove('kbz'); prog.classList.remove('run'); cap.classList.remove('on');
+    var b = $('#btnTour'); if (b) b.textContent = '▶ Recorrido animado';
+  }
   function mostrarRender(id, punto) {
+    if (enTour && !auto) detenerTour();
     rActual = renderPorId(id); pActual = (punto === undefined) ? -1 : punto;
     if (img.getAttribute('src') !== rActual.archivo) { img.classList.add('fade'); var nuevo = new Image(); nuevo.onload = function () { img.src = rActual.archivo; img.classList.remove('fade'); }; nuevo.src = rActual.archivo; }
     img.alt = rActual.titulo; $('#tituloRender').textContent = rActual.titulo;
@@ -95,7 +122,11 @@
     var t = h('button', { class: 'tira', 'data-id': r.id }, '<img src="' + r.archivo + '" alt="" loading="lazy"><span>' + esc(r.titulo) + '</span>');
     t.onclick = function () { mostrarRender(r.id); }; $('#tiras').appendChild(t);
   });
-  $('#btnPuntos').onclick = function () { puntosOn = !puntosOn; puntosBox.style.display = puntosOn ? '' : 'none'; this.textContent = 'Puntos: ' + (puntosOn ? 'sí' : 'no'); this.classList.toggle('on', puntosOn); };
+  $('#btnTour').onclick = function () { if (enTour) detenerTour(); else iniciarTour(D.renders.indexOf(rActual)); };
+  if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting && !tourVisto) { tourVisto = true; iniciarTour(0); o.disconnect(); } }); }, { threshold: .55 }).observe(marco);
+  }
+  $('#btnPuntos').onclick =function () { puntosOn = !puntosOn; puntosBox.style.display = puntosOn ? '' : 'none'; this.textContent = 'Puntos: ' + (puntosOn ? 'sí' : 'no'); this.classList.toggle('on', puntosOn); };
   $('#btnPantalla').onclick = function () { abrirModal('<div class="zoombox" style="background:#000;display:flex;align-items:center;justify-content:center"><img src="' + rActual.archivo + '" style="max-width:100%;max-height:100%"></div>', true); };
 
   // ---------------------------------------------------------------- plantas
@@ -221,7 +252,7 @@
     var r = document.getElementById('recorrido').getBoundingClientRect();
     if (r.top < window.innerHeight * .7 && r.bottom > window.innerHeight * .3) { if (e.key === 'ArrowRight') vecino(1); if (e.key === 'ArrowLeft') vecino(-1); }
   });
-  var PAL = [['Café oscuro', '#33241E'], ['Terracota', '#A0523A'], ['Arena', '#AA8260'], ['Crema', '#F3E8D6'], ['Turquesa', '#2E8B86']];
+  var PAL = [['Café oscuro', '#33241E'], ['Terracota', '#A0523A'], ['Arena', '#AA8260'], ['Crema', '#F3E8D6'], ['Rojo Paquimé', '#8C2422']];
   function toast(t) { var e = $('#toast'); e.textContent = t; e.classList.add('on'); setTimeout(function () { e.classList.remove('on'); }, 2200); }
   $('#paleta').innerHTML = '';
   PAL.forEach(function (c) {
@@ -239,9 +270,54 @@
   if ('IntersectionObserver' in window) {
     var ioNav = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { for (var k in links) links[k].classList.remove('on'); if (links[e.target.id]) links[e.target.id].classList.add('on'); } }); }, { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('section[id]').forEach(function (s) { ioNav.observe(s); });
-    var ioRev = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); ioRev.unobserve(e.target); } }); }, { threshold: .08 });
+    var ioRev = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); ioRev.unobserve(e.target); } }); }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
     document.querySelectorAll('.rev').forEach(function (r) { ioRev.observe(r); });
   } else { document.querySelectorAll('.rev').forEach(function (r) { r.classList.add('vis'); }); }
+  // ---------------------------------------------------------------- extras de diseno y movimiento
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // barra de progreso de lectura
+  var barra = h('div', { class: 'leer' }, ''); document.body.appendChild(barra);
+  // cinta de materiales
+  var cinta = h('div', { class: 'cinta' }, '<div class="pista">' + [1, 2].map(function () { return '<span>' + ['Estuco arena', 'Barro cocido', 'Caliza beige', 'Nogal', 'Acero negro', 'Teja de barro', 'Ladrillo en espiga', 'Grava de río', 'Celosía de rombos'].map(function (t) { return esc(t); }).join('<i></i>') + '<i></i></span>'; }).join('') + '</div>');
+  var heroEl = document.getElementById('inicio'); heroEl.parentNode.insertBefore(cinta, heroEl.nextSibling);
+  // parallax suave y numeros de seccion
+  var nums = [].slice.call(document.querySelectorAll('.num')), hbgEl = $('#hbg'), ticking = false;
+  function alScroll() {
+    var y = window.scrollY, hgt = document.documentElement.scrollHeight - window.innerHeight;
+    barra.style.width = (hgt > 0 ? (y / hgt * 100) : 0) + '%';
+    if (!reduce) {
+      if (y < window.innerHeight) hbgEl.style.transform = 'translateY(' + (y * .25) + 'px)';
+      nums.forEach(function (n) { var r = n.parentNode.getBoundingClientRect(); n.style.transform = 'translateY(' + (-r.top * .12) + 'px)'; });
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(alScroll); } }, { passive: true }); alScroll();
+  // cifras que cuentan
+  function contar(el) {
+    var tx = el.textContent, m = tx.match(/^(\d+)(.*)$/); if (!m || reduce) return;
+    var fin = +m[1], suf = m[2], t0 = null;
+    (function paso(t) { if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(fin * e) + suf; if (k < 1) requestAnimationFrame(paso); })(performance.now());
+  }
+  if ('IntersectionObserver' in window) {
+    var ioC = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.querySelectorAll('.cifra b').forEach(contar); ioC.unobserve(e.target); } }); }, { threshold: .4 });
+    ioC.observe($('#cifras'));
+    // aparicion escalonada de tarjetas
+    var ioE = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var hijos = e.target.children; for (var i = 0; i < hijos.length; i++) hijos[i].style.setProperty('--d', ((i % 6) * 80) + 'ms'); e.target.classList.add('esc'); ioE.unobserve(e.target); } }); }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    ['mats', 'tiras', 'estrategias', 'cifras', 'cortesBox'].forEach(function (id) { var el = document.getElementById(id); if (el) { el.classList.add('escalon'); ioE.observe(el); } });
+  }
+  // inclinacion 3D en las tarjetas de materiales
+  if (!reduce && window.matchMedia && window.matchMedia('(hover:hover)').matches) {
+    document.addEventListener('mousemove', function (e) {
+      var c = e.target.closest ? e.target.closest('.mat') : null;
+      document.querySelectorAll('.mat.tilt').forEach(function (m) { if (m !== c) { m.classList.remove('tilt'); m.style.transform = ''; } });
+      if (!c) return; var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.classList.add('tilt'); c.style.transform = 'perspective(700px) rotateX(' + (-y * 7) + 'deg) rotateY(' + (x * 9) + 'deg) translateY(-5px)';
+    }, { passive: true });
+  }
+  // telon de entrada
+  var tel = h('div', { class: 'telon' }, '<div><div class="greca rojo"></div><b>Polícroma</b><span>Hostel inspirado en Paquimé</span></div>'); document.body.appendChild(tel);
+  setTimeout(function () { tel.classList.add('fuera'); }, reduce ? 100 : 1500); setTimeout(function () { if (tel.parentNode) tel.parentNode.removeChild(tel); }, reduce ? 600 : 2600);
+
   // ---------------------------------------------------------------- arranque
   mostrarRender(D.renders[0].id); dibujarPlantas(); dibujarMats();
   // enlaces directos: index.html#plantas salta sin animacion

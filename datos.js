@@ -199,7 +199,7 @@ window.DATOS = {
    "color": "#694832",
    "especificaciones": [
     "Madera de nogal con barniz poliuretano mate, a dos manos.",
-    "Se usa en puerta de acceso, mesas, vigas, bancas, mobiliario y pérgola."
+    "Se usa en la puerta de acceso, las vigas de los plafones, las puertas de baño y regadera, las bancas del patio y la pérgola."
    ]
   },
   "acero-negro": {
@@ -211,18 +211,44 @@ window.DATOS = {
    "color": "#2B2523",
    "especificaciones": [
     "Perfiles de acero con acabado negro mate.",
-    "Pérgola del patio, repisas y marcos de la cocina, bastidor de las puertas de regadera."
+    "Se usa en la pérgola del patio, el bastidor de las puertas de regadera y el marco de la puerta de arco del estudio."
+   ]
+  },
+  "puerta-acceso": {
+   "id": "puerta-acceso",
+   "nombre": "Puerta de acceso de nogal",
+   "tipo": "Carpintería",
+   "codigo": "—",
+   "textura": "img/tex/nogal_color.jpg",
+   "color": "#6B4630",
+   "especificaciones": [
+    "Hoja de tablones de nogal macizo con herrajes de acero negro mate.",
+    "Barniz poliuretano mate, transparente, a dos manos.",
+    "Dos arbotantes de luz cálida a los lados; es el único acceso al hostal desde la calle."
+   ]
+  },
+  "puerta-regadera": {
+   "id": "puerta-regadera",
+   "nombre": "Puertas pivotantes de regadera",
+   "tipo": "Carpintería",
+   "codigo": "—",
+   "textura": "img/tex/nogal_color.jpg",
+   "color": "#5A3D2B",
+   "especificaciones": [
+    "Cuatro puertas pivotantes de nogal sobre bastidor de acero negro mate.",
+    "Giran sobre eje para abrirse hacia el patio o cerrarse por completo.",
+    "Barniz poliuretano mate en la madera; el acero se deja negro mate."
    ]
   },
   "celosia-turquesa": {
    "id": "celosia-turquesa",
-   "nombre": "Celosía de rombos con cerámica turquesa",
+   "nombre": "Celosía de rombos",
    "tipo": "Fachada",
    "codigo": "—",
-   "textura": "img/tex/ceramica_turquesa_color.jpg",
-   "color": "#2E8B86",
+   "textura": "img/tex/cal_blanca_color.jpg",
+   "color": "#EDE6D8",
    "especificaciones": [
-    "Muro blanco calado en rombos; algunas piezas son de cerámica esmaltada turquesa.",
+    "Muro blanco calado en rombos, acabado en cal blanca.",
     "Deja pasar luz y ventilación entre el acceso y la calle."
    ]
   },
@@ -277,7 +303,7 @@ window.DATOS = {
      "x": 49,
      "y": 64,
      "titulo": "Puerta de nogal",
-     "material": "nogal",
+     "material": "puerta-acceso",
      "texto": "Tablones de nogal con herrajes negros y dos arbotantes. Es el único acceso al hostal."
     },
     {
@@ -285,7 +311,7 @@ window.DATOS = {
      "y": 58,
      "titulo": "Celosía de rombos",
      "material": "celosia-turquesa",
-     "texto": "Muro blanco calado en rombos, con piezas turquesa que recuerdan la cerámica de Paquimé."
+     "texto": "Muro blanco calado en rombos, cuyo motivo geométrico recuerda la cerámica de Paquimé."
     },
     {
      "x": 28,
@@ -361,20 +387,6 @@ window.DATOS = {
      "texto": "Mesas y sillas de nogal con asiento tapizado en verde salvia."
     },
     {
-     "x": 65,
-     "y": 26,
-     "titulo": "Repisas de acero",
-     "material": "acero-negro",
-     "texto": "Repisas y marcos de acero negro para la cocina abierta."
-    },
-    {
-     "x": 10,
-     "y": 40,
-     "titulo": "Ventana al patio",
-     "material": null,
-     "texto": "Ventana de piso a techo con marco de acero que mira al patio central."
-    },
-    {
      "x": 95,
      "y": 38,
      "titulo": "Nichos",
@@ -427,13 +439,6 @@ window.DATOS = {
      "texto": "Mesas de nogal para 12 personas en total."
     },
     {
-     "x": 35,
-     "y": 38,
-     "titulo": "Repisas de acero",
-     "material": "acero-negro",
-     "texto": "Repisas abiertas de acero negro."
-    },
-    {
      "x": 80,
      "y": 40,
      "titulo": "Muro con nichos",
@@ -465,13 +470,6 @@ window.DATOS = {
      "texto": "Barra continua de nogal con lámpara de trabajo en cada puesto."
     },
     {
-     "x": 30,
-     "y": 70,
-     "titulo": "Sillas de ratán",
-     "material": null,
-     "texto": "Silla de madera con respaldo de ratán tejido."
-    },
-    {
      "x": 40,
      "y": 86,
      "titulo": "Piso modular",
@@ -493,11 +491,11 @@ window.DATOS = {
      "texto": "Puerta de arco con marco de acero negro que sale a la terraza."
     },
     {
-     "x": 80,
-     "y": 72,
-     "titulo": "Sala de lectura",
-     "material": null,
-     "texto": "Sofá, sillón y tapete de yute para leer o descansar."
+     "x": 62,
+     "y": 28,
+     "titulo": "Muro de estuco arena",
+     "material": "estuco-arena",
+     "texto": "Aplanado fino con pintura color arena que hace de fondo a los nichos."
     }
    ]
   },
@@ -536,13 +534,6 @@ window.DATOS = {
      "titulo": "Piso modular",
      "material": "piso-modular",
      "texto": "Barro cocido con juntas de mortero."
-    },
-    {
-     "x": 45,
-     "y": 92,
-     "titulo": "Tapete de yute",
-     "material": null,
-     "texto": "Tapete de fibra natural bajo la mesa de centro."
     },
     {
      "x": 70,
@@ -590,13 +581,6 @@ window.DATOS = {
      "texto": "Grava de río con olivo y bancos de caliza."
     },
     {
-     "x": 47,
-     "y": 33,
-     "titulo": "Olivo",
-     "material": null,
-     "texto": "Árbol central que da sombra y marca el eje del patio."
-    },
-    {
      "x": 44,
      "y": 48,
      "titulo": "Banca de nogal",
@@ -635,20 +619,6 @@ window.DATOS = {
      "texto": "Literas de madera clara con cortina verde, luz y toma de corriente en cada cama."
     },
     {
-     "x": 60,
-     "y": 27,
-     "titulo": "Luz indirecta",
-     "material": null,
-     "texto": "Tira LED cálida detrás de la cabecera."
-    },
-    {
-     "x": 50,
-     "y": 40,
-     "titulo": "Cortina verde",
-     "material": null,
-     "texto": "Cortina de tela verde para dar privacidad a cada cama."
-    },
-    {
      "x": 75,
      "y": 86,
      "titulo": "Piso de concreto pulido",
@@ -663,11 +633,11 @@ window.DATOS = {
      "texto": "Muro con aplanado fino y pintura color arena."
     },
     {
-     "x": 30,
-     "y": 33,
-     "titulo": "Nicho con contacto",
-     "material": null,
-     "texto": "Nicho de madera con contacto y espacio para objetos personales."
+     "x": 50,
+     "y": 18,
+     "titulo": "Plafón blanco",
+     "material": "plafon-blanco",
+     "texto": "Plafón de yeso con pintura blanca mate."
     }
    ]
   },
@@ -713,13 +683,6 @@ window.DATOS = {
      "titulo": "Lámpara de barro",
      "material": "barro-lampara",
      "texto": "Lámpara colgante sobre la mesa de desayuno."
-    },
-    {
-     "x": 62,
-     "y": 72,
-     "titulo": "Ropa de cama",
-     "material": null,
-     "texto": "Colcha en terracota, lino y tonos arena."
     },
     {
      "x": 45,
@@ -863,7 +826,7 @@ window.DATOS = {
    "piso": "piso-modular",
    "muro": "azulejo-rombo",
    "plafon": "plafon-blanco",
-   "texto": "Cocina abierta al comedor, con azulejo en rombos y repisas de acero.",
+   "texto": "Cocina abierta al comedor, con frente de trabajo en azulejo de rombos.",
    "renders": [
     "comedor-a",
     "comedor-b"
